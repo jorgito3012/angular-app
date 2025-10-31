@@ -1,0 +1,47 @@
+<form (ngSubmit)="onSubmit(productForm)" #productForm="ngForm">
+
+    <div>
+        <input type="text" class="form-control my-2" placeholder="Name" name="name" [(ngModel)]="product.name"
+            #name="ngModel" required minlength="5">
+        @if (name.invalid && (name.touched || name.dirty)) {
+        <div class="text-danger">
+            @if (name.errors?.['required']) {
+            <div>El nombre es requerido</div>
+            }
+            @if (name.errors?.['minlength']) {
+            <div>Debe tener mínimo 5 caracteres</div>
+            }
+        </div>
+        }
+    </div>
+    <div>
+        <input type="text" class="form-control my-2" placeholder="Description" name="description"
+            [(ngModel)]="product.description" #description="ngModel" required>
+        @if (description.invalid && (description.touched || description.dirty)) {
+        <div class="text-danger">
+            @if (description.errors?.['required']) {
+            <div>La descricion es requerida</div>
+            }
+        </div>
+        }
+    </div>
+    <div>
+        <input type="number" class="form-control my-2" placeholder="Price" name="price" [(ngModel)]="product.price"
+            #price="ngModel" required min="1">
+        @if (price.invalid && (price.touched || price.dirty)) {
+        <div class="text-danger">
+            @if (price.errors?.['required']) {
+            <div>El precio es requerido</div>
+            }
+            @if (price.errors?.['min']) {
+            <div>Tiene que ser mayor que 0</div>
+            }
+        </div>
+        }
+    </div>
+    <div>
+        <button [disabled]="!productForm.form.valid" type="submit" class="btn btn-primary my-2">{{product.id > 0?
+            'Update' : 'Create'}}</button>
+        <button type="button" class="btn btn-success my-2 mx-2" (click)="clean()">Clean</button>
+    </div>
+</form>
